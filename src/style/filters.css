@@ -1,0 +1,91 @@
+
+/* =========================================
+    1. SECCIÓN DE FILTROS
+========================================= */
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr)) auto;
+    gap: 14px;
+    align-items: end;
+    padding: 20px;
+    background: white;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+}
+
+
+/* =========================================
+    2. ETIQUETAS DE LOS FILTROS
+========================================= */
+
+.filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 12px;
+    color: #687d75;
+}
+
+
+/* =========================================
+    3. SELECTORES Y BUSCADOR
+========================================= */
+
+.filters select,
+.search-row input {
+    height: 44px;
+    width: 100%;
+    border: 1px solid #dce5df;
+    background: #fbfcfb;
+    color: #173c35;
+    border-radius: 6px;
+    padding: 0 12px;
+}
+
+
+/* =========================================
+    4. BOTONES
+========================================= */
+
+.clear-button,
+.download-button,
+.secondary-button {
+    height: 44px;
+    padding: 0 15px;
+    border: 1px solid #dce5df;
+    background: white;
+    border-radius: 7px;
+    color: #174d40;
+}
+
+
+/* =========================================
+    5. BUSCADOR Y CONTADOR DE REGISTROS
+========================================= */
+
+.search-row {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) auto auto;
+    gap: 18px;
+    align-items: center;
+    margin: 20px 0;
+    color: #70827c;
+    font-size: 13px;
+}
+
+.search-row input {
+    background: white;
+}
+
+/* OCULTAR FILTROS E INDICADORES EN COMPARACIÓN */
+body.vista-comparacion-activa .dashboard-filters,
+body.vista-comparacion-activa .dashboard-stats {
+    display: none !important;
+}
+
+/* CONTROL DE VISIBILIDAD DE FILTROS E INDICADORES */
+.filters[hidden],
+.stats-grid[hidden] {
+    display: none !important;
+}   

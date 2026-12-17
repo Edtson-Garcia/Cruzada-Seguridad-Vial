@@ -1,0 +1,101 @@
+
+/* =========================================
+    1. DISTRIBUCIÓN DE TARJETAS
+========================================= */
+
+.stats-grid {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+
+/* =========================================
+    2. TARJETAS DE INDICADORES
+========================================= */
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+    min-height: 180px;
+}
+
+
+/* =========================================
+    3. TEXTOS DE LAS TARJETAS
+========================================= */
+
+.stat-card span {
+    font-size: 13px;
+}
+
+.stat-card strong {
+    font-size: 43px;
+    font-weight: 500;
+}
+
+.stat-card small {
+    color: #748780;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+    4. TARJETA DESTACADA
+========================================= */
+
+.stat-card.featured {
+    background: #174d40;
+    color: white;
+}
+
+.stat-card.featured small {
+    color: #d5e5de;
+}
+
+
+
+/* =========================================
+   ANIMACIÓN DE TARJETAS AL HACER SCROLL
+========================================= */
+
+.stats-grid .stat-card {
+    opacity: 0;
+    transform: translateY(12px);
+
+    transition:
+        opacity 600ms ease,
+        transform 600ms ease;
+}
+
+/* Activar cuando la tarjeta entra en pantalla */
+.stats-grid .stat-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Aparición ligeramente escalonada */
+.stats-grid .stat-card:nth-child(1) {
+    transition-delay: 0ms;
+}
+
+.stats-grid .stat-card:nth-child(2) {
+    transition-delay: 100ms;
+}
+
+.stats-grid .stat-card:nth-child(3) {
+    transition-delay: 200ms;
+}
+
+.stats-grid .stat-card:nth-child(4) {
+    transition-delay: 300ms;
+}
+

@@ -1,0 +1,169 @@
+
+/* =========================================
+    1. ADAPTACIÓN PARA PANTALLAS MEDIANAS
+    Máximo: 1100px
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* GRÁFICAS EN UNA SOLA COLUMNA */
+    .charts-grid {
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 16px;
+    }
+
+    .charts-grid > .panel {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+}
+
+/* Respetar preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .stats-grid .stat-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* =========================================
+    2. ADAPTACIÓN PARA PANTALLAS PEQUEÑAS
+    Máximo: 700px
+========================================= */
+
+@media (max-width: 700px) {
+
+    .dashboard {
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .sidebar {
+        position: relative;
+        top: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        padding: 14px 16px;
+        overflow: visible;
+    }
+
+    .brand {
+        margin-bottom: 12px;
+    }
+
+    .navigation {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-item {
+        flex: 0 0 auto;
+        padding: 10px 14px;
+        white-space: nowrap;
+        font-size: 13px;
+    }
+
+    .main-content {
+        padding: 20px 14px 40px;
+    }
+
+    .topbar,
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .report-date {
+        align-items: flex-start;
+    }
+
+    .filters,
+    .stats-grid,
+    .charts-grid,
+    .search-row {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .map-placeholder {
+        min-height: 300px;
+    }
+
+
+    /* TARJETAS DE GRÁFICAS A TODO EL ANCHO */
+    .charts-grid {
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 16px;
+    }
+
+    .charts-grid > .panel {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .charts-grid .chart-placeholder {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+        /* CONTROL DEL ANCHO EN CELULARES */
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    #app,
+    .dashboard,
+    .main-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .main-content {
+        flex: 1 1 auto;
+        overflow-x: hidden;
+    }
+
+    .panel {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+}

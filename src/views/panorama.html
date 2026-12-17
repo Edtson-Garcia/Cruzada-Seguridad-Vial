@@ -1,0 +1,101 @@
+<div id="vista-panorama" class="dashboard-view">
+
+    <section class="panel map-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Panorama nacional de registros</h2>
+
+                <p id="resumen-entidades">
+                    32 entidades · 0 con información · 32 sin registros recibidos
+                </p>
+            </div>
+            <button class="secondary-button" id="view-all-entities">
+                Ver todas las entidades
+            </button>
+        </div>
+
+        <!-- CONTENEDOR DIVIDIDO -->
+        <div id="map-split-layout" class="map-split-layout">
+
+            <!-- COLUMNA IZQUIERDA: MAPA -->
+            <div id="map" class="map-container">
+
+                <!-- INSTRUCCIONES DEL MAPA -->
+                <div id="map-instructions" class="map-instructions">
+                    Pasa el cursor o selecciona una entidad
+                </div>
+
+                <!-- INFORMACIÓN DEL ESTADO -->
+                <div id="estado-tooltip" class="estado-tooltip"></div>
+
+            </div>
+
+            <!-- COLUMNA DERECHA: INFORMACIÓN -->
+            <div id="map-info-panel" class="map-info-panel" hidden>
+            </div>
+
+            <div class="legend">
+            <span><i class="level level-0"></i> 0 · Sin registros</span>
+            <span><i class="level level-1"></i> 1</span>
+            <span><i class="level level-2"></i> 2</span>
+            <span><i class="level level-3"></i> 3</span>
+            <span><i class="level level-4"></i> 4</span>
+            <span><i class="level level-5"></i> 5</span>
+            <span><i class="level level-6"></i> 6</span>
+        </div>
+
+        </div>
+
+
+        <p class="map-note">
+            El mapa muestra el total de registros recibidos, independientemente
+            de los filtros. Seleccionar una entidad permite filtrar las gráficas
+            y fichas del tablero. Blanco significa que no se recibieron registros
+            en este corte; no significa ausencia de acciones.
+        </p>
+        <p class="map-note">
+            Geometría de referencia:
+            <a href="https://github.com/MacWilliXD/INEGI-geojson/blob/main/geojson_descargas/AGEE.geojson"
+                target="_blank" rel="noopener noreferrer">
+                AGEE.geojson · Repositorio INEGI-geojson
+            </a>.
+            Representación para consulta, no para delimitación oficial.
+        </p>
+    </section>
+
+    <section class="charts-grid">
+        <article class="panel">
+            <h2>Presencia territorial</h2>
+            <p>Selecciona una entidad para explorar sus acciones. El conteo no mide desempeño.</p>
+            <div id="presencia-territorial" class="chart-placeholder">
+                Cargando presencia territorial...
+            </div>
+        </article>
+
+        <article class="panel">
+            <h2>¿Qué se está implementando?</h2>
+            <p>Clasificación declarada por las instituciones</p>
+            <div id="grafica-tipos-accion" class="char-placeholder">
+                cargando información...
+            </div>
+        </article>
+    </section>
+
+    <section class="charts-grid">
+        <article class="panel">
+            <h2>Contribución a los ejes de la Cruzada</h2>
+            <p>Ejes reportados; correspondencia temática pendiente de revisión.</p>
+            <div id="grafica-ejes-cruzada" class="chart-placeholder">
+                Cargando información...
+            </div>
+        </article>
+
+        <article class="panel">
+            <h2>Apoyos para fortalecer las acciones</h2>
+            <p>Selección múltiple: una acción puede requerir varios apoyos.</p>
+            <div id="grafica-apoyos" class="chart-placeholder">
+                Cargando información...
+            </div>
+        </article>
+    </section>
+</div>

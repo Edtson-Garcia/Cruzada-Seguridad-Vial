@@ -1,0 +1,39 @@
+<section class="panel dashboard-view" id="tabla-comparacion" data-view="comparacion" hidden>
+    <div class="section-header">
+        <div>
+            <h2>Comparación entre entidades</h2>
+            <p>
+                Selecciona dos entidades federativas para comparar
+                las acciones que han reportado.
+            </p>
+        </div>
+    </div>
+
+    <div class="comparacion-filtros">
+
+        <div class="filter-group">
+            <label for="comparar-entidad-1">Primera entidad</label>
+            <select id="comparar-entidad-1">
+                <option value="">Seleccionar entidad</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="comparar-entidad-2">Segunda entidad</label>
+            <select id="comparar-entidad-2">
+                <option value="">Seleccionar entidad</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="comparacion-acciones">
+        <button type="button" id="limpiar-comparacion" class="btn-limpiar-comparacion">
+            Limpiar selección
+        </button>
+    </div>
+
+    <div id="resultado-comparacion">
+        <p>Selecciona dos entidades para comenzar la comparación.</p>
+    </div>
+</section>

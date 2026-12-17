@@ -1,0 +1,9 @@
+@import './style/base.css';
+@import './style/layout.css';
+@import './style/filters.css';
+@import './style/indicators.css';
+@import './style/charts.css';
+@import './style/map.css';
+@import './style/tables.css';
+@import './style/responsive.css';
+@import './style/formulario-entidad.css';

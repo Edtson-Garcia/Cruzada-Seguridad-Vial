@@ -1,0 +1,497 @@
+
+/* =========================================
+    1. CONTENEDOR GENERAL DEL MAPA
+========================================= */
+
+.map-placeholder {
+    min-height: 470px;
+    background: #eff5f1;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.map-message {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 12px;
+    color: #477263;
+}
+
+.map-message span {
+    font-size: 50px;
+}
+
+.map-message small {
+    color: #71827c;
+}
+
+
+/* =========================================
+    2. LEYENDA DEL MAPA
+========================================= */
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    display: flex;
+/* flex-direction: column;
+flex-wrap: nowrap;
+align-items: flex-start;
+gap: 10px; */
+    gap: 20px;
+    margin: 0;
+    padding: 14px 18px;
+    font-size: 13px;
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 500;
+    border-radius: 8px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.level {
+    display: inline-block;
+    width: 26px;
+    height: 16px;
+    border: 1px solid #8ba69a;
+    border-radius: 2px;
+}
+
+.level-0 {
+    background: white;
+}
+
+.level-1 {
+    background: #F4DDE4;
+}
+
+.level-2 {
+    background: #E7B7C5;
+}
+
+.level-3 {
+    background: #D58BA2;
+}
+
+.level-4 {
+    background: #B65B79;
+}
+
+.level-5 {
+    background: #913650;
+}
+
+.level-6 {
+    background: #611232;
+}
+
+.map-note {
+    font-size: 12px !important;
+}
+
+/* Ocultar la leyenda al seleccionar una entidad */
+.map-split-layout.is-split .legend {
+    display: none;
+}
+/* =========================================
+    3. CONTENEDOR DEL MAPA LEAFLET
+========================================= */
+
+.map-container {
+    min-width: 0;
+    width: 100%;
+    height: 520px;
+    background: #F0F5F3;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.map-container .leaflet-container {
+    width: 100%;
+    height: 100%;
+    background: #F0F5F3;
+    outline: none;
+}
+
+.map-container .leaflet-tooltip {
+    width: 100%;
+    height: 100%;
+    background: #f0f5f3;
+    outline: none;
+}
+
+
+/* =========================================
+    4. MENSAJES DE ERROR DEL MAPA
+========================================= */
+
+.map-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #777777;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* =========================================
+    5. FONDO DEL CONTENEDOR DEL MAPA
+========================================= */
+
+#map,
+.map-container,
+#map.leaflet-container {
+    background-color: #F0F5F3 !important;
+}
+
+
+/* =========================================
+    6. FONDO INTERNO DE LEAFLET
+========================================= */
+
+.leaflet-container {
+    background: #F0F5F3 !important;
+}
+
+
+/* =========================================
+    7. CURSOR SOBRE LOS ESTADOS
+========================================= */
+
+#map .leaflet-interactive {
+    cursor: default !important;
+}
+
+#map .leaflet-container {
+    cursor: default !important;
+}
+
+#map .estado-elevado {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: translateY(-3px);
+    filter: drop-shadow(0 4px 3px rgba(23, 60, 53, 0.35));
+}
+
+/* =========================================
+    8. TOOLTIP INFORMATIVO DE LOS ESTADOS
+========================================= */
+
+#map .leaflet-tooltip.tooltip-estado {
+    background: #202020 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 7px 10px !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+}
+
+
+/* =========================================
+    9. ELIMINAR LA PUNTA DEL TOOLTIP
+========================================= */
+
+#map .leaflet-tooltip.tooltip-estado::before {
+    display: none !important;
+    content: none !important;
+}
+
+
+/* =========================================
+    10. RECUADRO CON EL NOMBRE DEL ESTADO
+========================================= */
+
+.estado-tooltip {
+    display: none;
+    position: absolute;
+    z-index: 1000;
+    background: #202020;
+    color: #ffffff;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    white-space: nowrap;
+    pointer-events: none;
+    border-radius: 0;
+}
+
+
+/* =========================================
+    11. RECUADRO DE INSTRUCCIONES DEL MAPA
+========================================= */
+
+.map-instructions {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+
+    background-color: #ffffff;
+    color: #263b43;
+
+    padding: 14px 18px;
+
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+    12. DISTRIBUCIÓN DEL MAPA EN DOS COLUMNAS
+========================================= */
+
+.map-split-layout {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    transition: grid-template-columns 0.8s ease;
+}
+
+/* Columna izquierda: mapa */
+
+.map-split-layout.is-split .map-container {
+    border-radius: 12px 0 0 12px;
+}
+
+
+/* Columna derecha: panel de información */
+
+.map-split-layout.is-split .map-info-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-radius: 0;
+}
+
+
+/* Evitar que el mapa desborde su columna */
+
+.map-container {
+    min-width: 0;
+    width: 100%;
+}
+
+
+/* Panel reservado para información */
+
+.map-info-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 28px;
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    background-color: #EEF4F1;
+    border-left: none;
+}
+
+
+/* Ocultar el panel mientras no haya una entidad seleccionada */
+
+.map-info-panel[hidden] {
+    display: none;
+}
+
+
+/* Distribución cuando se selecciona una entidad */
+
+.map-split-layout {
+    transition: grid-template-columns 0.45s ease;
+}
+
+.map-split-layout.is-split {
+    display: grid;
+    grid-template-columns: 4fr 6fr;
+    gap: 0;
+    height: 520px;
+    align-items: stretch;
+    overflow: hidden;
+}
+
+/* =========================================
+    13. UNIFICAR LOS BORDES EXTERIORES
+========================================= */
+
+.map-split-layout.is-split .map-container {
+    border-radius: 0;
+}
+
+.map-split-layout.is-split .map-info-panel {
+    border-radius: 0;
+}
+
+
+/* =========================================
+    14. ADAPTACIÓN DEL MAPA A PANTALLAS PEQUEÑAS
+========================================= */
+
+@media (max-width: 768px) {
+    .map-split-layout.is-split {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+    }
+
+    .map-split-layout.is-split .map-container {
+        height: 520px;
+    }
+
+    .map-info-panel {
+        height: auto;
+        max-height: 520px;
+        padding: 20px;
+    }
+
+    .map-info-panel h3 {
+        font-size: 19px;
+    }
+
+    .map-info-panel li {
+        padding: 13px 14px 13px 36px;
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+    15. DISEÑO DEL PANEL DE ACCIONES
+========================================= */
+
+.map-info-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 28px;
+    box-sizing: border-box;
+    background-color: #EEF4F1;
+}
+
+/* TÍTULO DE LA ENTIDAD */
+
+.map-info-panel h3 {
+    margin: 0;
+    color: #174D40;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* CONTADOR DE ACCIONES */
+
+.map-info-panel > p {
+    align-self: flex-start;
+    margin: 0;
+    padding: 7px 13px;
+    background-color: #DCEAE3;
+    color: #28604F;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* LISTA DE ACCIONES */
+
+.map-info-panel ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* TARJETA INDIVIDUAL */
+
+.map-info-panel li {
+    position: relative;
+    padding: 15px 18px 15px 42px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE7E1;
+    border-radius: 9px;
+    color: #29443D;
+    font-size: 14px;
+    line-height: 1.55;
+    box-shadow: 0 2px 5px rgba(29, 67, 54, 0.04);
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+/* INDICADOR VISUAL DE CADA ACCIÓN */
+
+.map-info-panel li::before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 21px;
+    width: 9px;
+    height: 9px;
+    background-color: #57917A;
+    border-radius: 50%;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.map-info-panel li:hover {
+    border-color: #9CBCAF;
+    box-shadow: 0 4px 12px rgba(29, 67, 54, 0.09);
+    transform: translateY(-2px);
+}
+
+/* MENSAJE CUANDO NO HAY ACCIONES */
+
+.map-info-panel h3 + p + p {
+    color: #71827C;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 768px) {
+    .map-info-panel {
+        padding: 20px;
+    }
+
+    .map-info-panel h3 {
+        font-size: 19px;
+    }
+
+    .map-info-panel li {
+        padding: 13px 14px 13px 36px;
+        font-size: 13px;
+    }
+}

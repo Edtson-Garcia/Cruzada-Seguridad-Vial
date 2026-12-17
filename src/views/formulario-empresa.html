@@ -1,0 +1,110 @@
+
+<!-- FORMULARIO DE REGISTRO DE EMPRESAS -->
+
+<div class="formulario-contenedor formulario-empresa">
+
+    <div class="encabezado-seccion">
+        <h2>Registro de empresas</h2>
+        <p>
+            Completa los siguientes datos para registrar el interés
+            de tu organización en colaborar con la Cruzada Nacional
+            por la Seguridad Vial.
+        </p>
+    </div>
+
+    <div class="campo-tarjeta">
+        <label class="campo-titulo" for="empresaResponsable">
+            Nombre del responsable
+            <span class="obligatorio">*</span>
+        </label>
+
+        <input
+            class="campo-entrada"
+            type="text"
+            id="empresaResponsable"
+            name="empresaResponsable"
+            placeholder="Nombre completo"
+            required
+        >
+    </div>
+
+    <div class="campo-tarjeta">
+        <label class="campo-titulo" for="empresaCargo">
+            Cargo
+            <span class="obligatorio">*</span>
+        </label>
+
+        <input
+            class="campo-entrada"
+            type="text"
+            id="empresaCargo"
+            name="empresaCargo"
+            placeholder="Cargo dentro de la organización"
+            required
+        >
+    </div>
+
+    <div class="campo-tarjeta">
+        <label class="campo-titulo" for="empresaOrganizacion">
+            Organización o empresa
+            <span class="obligatorio">*</span>
+        </label>
+
+        <input
+            class="campo-entrada"
+            type="text"
+            id="empresaOrganizacion"
+            name="empresaOrganizacion"
+            placeholder="Nombre de la organización"
+            required
+        >
+    </div>
+
+    <div class="campo-tarjeta">
+        <label class="campo-titulo" for="empresaCorreo">
+            Correo electrónico
+            <span class="obligatorio">*</span>
+        </label>
+
+        <input
+            class="campo-entrada"
+            type="email"
+            id="empresaCorreo"
+            name="empresaCorreo"
+            placeholder="ejemplo@empresa.com"
+            required
+        >
+    </div>
+
+    <div class="campo-tarjeta">
+        <label class="campo-titulo" for="empresaTelefono">
+            Número de contacto
+            <span class="obligatorio">*</span>
+        </label>
+
+        <input
+            class="campo-entrada"
+            type="tel"
+            id="empresaTelefono"
+            name="empresaTelefono"
+            placeholder="Número de teléfono"
+            required
+        >
+    </div>
+
+    <div class="botones-navegacion">
+        <button
+            type="button"
+            class="boton-paso"
+            id="btn-enviar-empresa"
+        >
+            Enviar registro
+        </button>
+    </div>
+
+    <p id="mensaje-empresa" class="mensaje-validacion" aria-live="polite"></p>
+
+</div>
+
+
+

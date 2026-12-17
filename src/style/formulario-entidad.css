@@ -1,0 +1,697 @@
+:root {
+    --verde-oscuro: #174F49;
+    --verde: #568F7D;
+    --verde-claro: #9EAF98;
+    --fondo: #F3F6F4;
+    --borde: #D9E5DF;
+    --texto: #263A36;
+    --texto-secundario: #687C76;
+    --blanco: #FFFFFF;
+    --color-seccion-1: #BD2638;
+    --color-seccion-2: #F2B93F;
+    --color-seccion-3: #4D9147;
+    --color-seccion-4: #E66A3B;
+    --color-seccion-5: #C21F63;
+    --color-seccion-6: #24485D; 
+}
+
+.formulario-contenedor,
+.formulario-contenedor * {
+    box-sizing: border-box;
+}
+
+
+
+.formulario-contenedor {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+    padding: 30px 20px;
+}
+
+/* ENCABEZADO INSTITUCIONAL */
+
+.encabezado-institucional {
+    width: 100%;
+    min-height: 165px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ajuste de imagen institucional SINAMOV */
+.logo-sinamov {
+    display: block;
+    max-width: 100%;
+    max-height: 1000px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.espacio-logo img {
+    display: block;
+    width: 1000px;
+    height: 100%;
+    object-fit: fill;
+    padding: 10px 10px;
+    box-sizing: border-box;
+}
+
+.espacio-logo {
+    height: 150px;
+}
+
+.logo-placeholder {
+    color: var(--texto-secundario);
+    text-align: center;
+    font-size: 14px;
+    border: 2px dashed var(--borde);
+    border-radius: 8px;
+    padding: 25px;
+    width: 100%;
+}
+
+/* TARJETA PRINCIPAL */
+
+.tarjeta-presentacion {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-top: 7px solid var(--verde);
+    border-radius: 0 9px 9px 9px;
+    padding: 28px 30px;
+    box-shadow: 0 2px 5px rgba(23, 79, 73, 0.08);
+}
+
+.tarjeta-presentacion h1 {
+    color: var(--verde-oscuro);
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding-bottom: 13px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.descripcion-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.descripcion-formulario p {
+    color: var(--texto);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* AVISO INFORMATIVO */
+
+.aviso-correo {
+    border-top: 1px solid var(--borde);
+    margin-top: 20px;
+    padding-top: 17px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .encabezado-institucional {
+        min-height: 120px;
+        padding: 15px;
+    }
+
+    .espacio-logo {
+        min-height: 85px;
+    }
+
+    .espacio-logo img {
+        max-height: 85px;
+    }
+
+    .tarjeta-presentacion {
+        padding: 22px 18px;
+    }
+
+    .tarjeta-presentacion h1 {
+        font-size: 22px;
+    }
+
+    .descripcion-formulario p {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================
+    SECCIÓN 2 - CONTROL DE REGISTRO
+========================================= */
+
+.seccion-control {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.encabezado-seccion {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-left: 6px solid var(--verde);
+    border-radius: 9px;
+    padding: 23px 25px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 5px rgba(23, 79, 73, 0.06);
+}
+
+.encabezado-seccion h2 {
+    color: var(--verde-oscuro);
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.encabezado-seccion p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--texto);
+}
+
+.campo-tarjeta {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    padding: 24px 25px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 5px rgba(23, 79, 73, 0.04);
+}
+
+.campo-titulo {
+    display: block;
+    color: var(--verde-oscuro);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 19px;
+    text-align: left;
+}
+
+.obligatorio {
+    color: #B42335;
+}
+
+/* OPCIONES DE SELECCIÓN */
+
+.opciones-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.opcion-radio {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: fit-content;
+    color: var(--texto);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.opcion-radio input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--verde);
+    cursor: pointer;
+}
+
+/* CAMPOS DE TEXTO */
+
+.campo-entrada {
+    width: 100%;
+    max-width: 520px;
+    min-height: 42px;
+    border: none;
+    border-bottom: 1px solid #AAB9B2;
+    border-radius: 0;
+    padding: 8px 2px;
+    outline: none;
+    background: transparent;
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.campo-entrada::placeholder {
+    color: #899991;
+}
+
+.campo-entrada:focus {
+    border-bottom: 2px solid var(--verde);
+}
+
+/* SELECTOR */
+
+.campo-select {
+    width: 100%;
+    max-width: 520px;
+    min-height: 45px;
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.campo-select:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(86, 143, 125, 0.12);
+}
+
+.campo-ayuda {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .encabezado-seccion,
+    .campo-tarjeta {
+        padding: 20px 17px;
+    }
+
+    .encabezado-seccion h2 {
+        font-size: 17px;
+    }
+
+    .campo-titulo {
+        font-size: 14px;
+    }
+
+    .campo-entrada,
+    .campo-select {
+        max-width: 100%;
+    }
+}
+
+
+/* =========================================
+    SECCIÓN 2 - CAPACIDADES INSTITUCIONALES
+========================================= */
+
+.opciones-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.opcion-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.opcion-checkbox input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: var(--verde);
+    cursor: pointer;
+}
+
+.instruccion-campo {
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.campo-largo {
+    display: block;
+    width: 100%;
+    height: 42px;
+    min-height: 10px;
+    resize: vertical;
+    border: none;
+    border-bottom: 1px solid #AAB9B2;
+    border-radius: 0;
+    padding: 4px 2px;
+    background: transparent;
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+}
+
+.campo-largo:focus {
+    border-bottom: 2px solid var(--verde);
+}
+
+.ejemplo-respuesta {
+    background: #F5F8F6;
+    border-left: 3px solid var(--verde-claro);
+    padding: 13px 15px;
+    margin-bottom: 16px;
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.otros-contenedor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.otros-contenedor .campo-entrada {
+    flex: 1;
+    min-width: 180px;
+    max-width: 520px;
+}
+
+@media (max-width: 600px) {
+
+    .opcion-checkbox,
+    .opcion-radio {
+        font-size: 14px;
+    }
+
+    .campo-largo {
+        min-height: 120px;
+    }
+}
+
+
+/* =========================================
+    SECCIÓN 3 - IDENTIFICACIÓN Y RELEVANCIA
+========================================= */
+
+.seccion-identificacion {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+/* OPCIÓN OTROS CON CAMPO DE TEXTO */
+
+.opcion-otros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+.opcion-otros .campo-entrada {
+    flex: 1;
+    min-width: 160px;
+    max-width: 520px;
+    min-height: 34px;
+    padding: 5px 2px;
+}
+
+/* TEXTOS DE EJEMPLO */
+
+.ejemplo-identificacion {
+    background: #F5F8F6;
+    border-left: 3px solid var(--verde-claro);
+    padding: 13px 15px;
+    margin-bottom: 16px;
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .seccion-identificacion .campo-tarjeta {
+        padding: 20px 17px;
+    }
+
+    .opcion-otros {
+        align-items: flex-start;
+    }
+
+    .opcion-otros .campo-entrada {
+        min-width: 100%;
+        margin-left: 28px;
+    }
+}
+
+/* =========================================
+        NAVEGACIÓN POR SECCIONES
+========================================= */
+
+.formulario-contenedor>section:not(.tarjeta-presentacion) {
+    display: none;
+}
+
+.formulario-contenedor>section.paso-activo {
+    display: flex;
+}
+
+.navegacion-pasos {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-top: 18px;
+    box-shadow: 0 2px 5px rgba(23, 79, 73, 0.06);
+}
+
+.progreso-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+.progreso-encabezado strong {
+    color: var(--verde-oscuro);
+    font-size: 14px;
+}
+
+.progreso-barra {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background: #E8EFEB;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.progreso-relleno {
+    width: 0;
+    height: 100%;
+    background: var(--verde);
+    border-radius: inherit;
+    transition: width 0.25s ease;
+}
+
+.botones-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.boton-paso {
+    min-width: 150px;
+    padding: 12px 22px;
+    border: 1px solid var(--verde);
+    border-radius: 7px;
+    background: var(--verde);
+    color: var(--blanco);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.boton-paso:hover {
+    background: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+    transform: translateY(-1px);
+}
+
+.boton-anterior {
+    background: var(--blanco);
+    color: var(--verde-oscuro);
+}
+
+.boton-anterior:hover {
+    color: var(--blanco);
+}
+
+.boton-paso:focus-visible {
+    outline: 3px solid rgba(86, 143, 125, 0.3);
+    outline-offset: 3px;
+}
+
+.boton-paso[hidden] {
+    display: none;
+}
+
+.mensaje-validacion {
+    display: none;
+    margin: 0 0 16px;
+    padding: 11px 13px;
+    border-left: 4px solid #B42335;
+    border-radius: 5px;
+    background: #FFF3F3;
+    color: #8F1D2C;
+    font-size: 13px;
+}
+
+.mensaje-validacion.visible {
+    display: block;
+}
+
+.campo-tarjeta.con-error {
+    border-color: #B42335;
+    box-shadow: 0 0 0 2px rgba(180, 35, 53, 0.08);
+}
+
+@media (max-width: 600px) {
+    .navegacion-pasos {
+        padding: 17px 15px;
+    }
+
+    .botones-navegacion {
+        flex-direction: column-reverse;
+    }
+
+    .boton-paso {
+        width: 100%;
+    }
+}
+
+/* =========================================
+    COLORES DE LAS SECCIONES
+========================================= */
+
+/* 1. Rojo */
+.formulario-contenedor > section:nth-of-type(6n + 2) {
+    --color-seccion: var(--color-seccion-1);
+}
+
+/* 2. Amarillo */
+.formulario-contenedor > section:nth-of-type(6n + 3) {
+    --color-seccion: var(--color-seccion-2);
+}
+
+/* 3. Verde */
+.formulario-contenedor > section:nth-of-type(6n + 4) {
+    --color-seccion: var(--color-seccion-3);
+}
+
+/* 4. Naranja */
+.formulario-contenedor > section:nth-of-type(6n + 5) {
+    --color-seccion: var(--color-seccion-4);
+}
+
+/* 5. Magenta */
+.formulario-contenedor > section:nth-of-type(6n + 6) {
+    --color-seccion: var(--color-seccion-5);
+}
+
+/* 6. Azul */
+.formulario-contenedor > section:nth-of-type(6n + 7) {
+    --color-seccion: var(--color-seccion-6);
+}
+
+/* Aplicar el color al encabezado de cada sección */
+.formulario-contenedor > section:not(.tarjeta-presentacion) .encabezado-seccion {
+    border-left-color: var(--color-seccion, var(--verde));
+}
+
+/* =========================================
+    NAVEGACIÓN CON EL COLOR DE CADA SECCIÓN
+========================================= */
+
+/* Contenedor de navegación */
+.formulario-contenedor .navegacion-pasos {
+    border-top: 5px solid var(--color-seccion, var(--verde));
+}
+
+/* Barra de progreso */
+.formulario-contenedor .progreso-relleno {
+    background: var(--color-seccion, var(--verde));
+}
+
+/* Botón siguiente y enviar */
+.formulario-contenedor .boton-paso:not(.boton-anterior) {
+    background: var(--color-seccion, var(--verde));
+    border-color: var(--color-seccion, var(--verde));
+}
+
+/* Efecto al pasar el cursor */
+.formulario-contenedor .boton-paso:hover {
+    filter: brightness(0.88);
+}
+
+/* Botón anterior */
+.formulario-contenedor .boton-anterior {
+    color: var(--color-seccion, var(--verde));
+    border-color: var(--color-seccion, var(--verde));
+    background: var(--blanco);
+}
+
+.formulario-contenedor .boton-anterior:hover {
+    background: var(--color-seccion, var(--verde));
+    color: var(--blanco);
+}
+
+/* CAMBIO 02
+    Se respeta el atributo hidden en las opciones de colaboración.
+*/
+.opciones-colaborar[hidden],
+#formulario-entidad-contenedor[hidden] {
+    display: none !important;
+}
+
+/* Alineación de campos de respuesta */
+.formulario-contenedor .campo-entrada,
+.formulario-contenedor .campo-select {
+    display: block;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+/* Separación exclusiva de las tarjetas del formulario de empresa */
+.formulario-empresa .campo-tarjeta {
+    margin-bottom: 18px;
+}
+

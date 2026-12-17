@@ -1,0 +1,659 @@
+
+/* =========================================
+    1. CONTENEDOR DE TABLAS
+========================================= */
+
+.table-placeholder {
+    background: #ffffff;
+    padding: 20px;
+    margin-top: 20px;
+    color: #52645e;
+    border-radius: 10px;
+    overflow-x: auto;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* =========================================
+    2. TABLA DE ACCIONES
+========================================= */
+
+.tabla-acciones {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+}
+
+/* Encabezados */
+
+.tabla-acciones thead {
+    background: #f4f7f4;
+    color: #52645e;
+}
+
+.tabla-acciones th {
+    padding: 18px 12px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 13px;
+    color: #52645e;
+    border: none;
+    border-bottom: 1px solid #dce5df;
+}
+
+/* Celdas */
+
+.tabla-acciones td {
+    padding: 15px 14px;
+    text-align: left;
+    vertical-align: middle;
+    line-height: 1.5;
+    border-bottom: 1px solid #e8eeeb;
+    overflow-wrap: break-word;
+}
+
+/* Ancho de las columnas */
+
+.tabla-acciones th:nth-child(1),
+.tabla-acciones td:nth-child(1) {
+    width: 36%;
+}
+
+.tabla-acciones th:nth-child(2),
+.tabla-acciones td:nth-child(2) {
+    width: 20%;
+}
+
+.tabla-acciones th:nth-child(3),
+.tabla-acciones td:nth-child(3) {
+    width: 27%;
+}
+
+.tabla-acciones th:nth-child(4),
+.tabla-acciones td:nth-child(4) {
+    width: 17%;
+    text-align: center;
+}
+
+/* Fondo uniforme para todas las filas */
+
+.tabla-acciones tbody tr {
+    background: #ffffff;
+}
+
+/* =========================================
+    3. ETIQUETAS DE INDICADORES
+========================================= */
+
+.tabla-acciones .indicador-declarado {
+    color: #176b4d;
+    font-weight: 600;
+}
+
+.tabla-acciones .indicador-no-declarado {
+    color: #78847e;
+    font-weight: 500;
+}
+
+
+/* =========================================
+    4. NOMBRE DE LAS ACCIONES
+========================================= */
+
+
+/* Nombre de la acción clicable */
+
+.tabla-acciones .nombre-accion {
+    color: #164b40;
+    font-weight: 600;
+    font-size: 14px;
+    font-family: inherit;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* Flecha al final del nombre */
+
+.tabla-acciones .nombre-accion::after {
+    content: " ↗";
+    color: #164b40;
+    font-weight: 600;
+}
+
+/* Efecto al pasar el cursor */
+
+.tabla-acciones .nombre-accion:hover {
+    color: #568F7D;
+    text-decoration: underline;
+}
+
+/* Indicador de teclado */
+
+.tabla-acciones .nombre-accion:focus-visible {
+    outline: 2px solid #568F7D;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+
+/* Identificador de cada acción */
+
+.tabla-acciones .codigo-accion {
+    display: block;
+    color: #718078;
+    font-size: 11px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+/* =========================================
+    5. ENTIDAD Y AÑO
+========================================= */
+
+.tabla-acciones .nombre-entidad {
+    display: block;
+    color: #263d35;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+.tabla-acciones .anio-entidad {
+    display: block;
+    color: #718078;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+
+/* ====================================== 
+    6. COMPARACIÓN ENTRE ENTIDADES 
+====================================== */
+
+#tabla-comparacion {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#tabla-comparacion .section-header {
+    margin-bottom: 8px;
+}
+
+#tabla-comparacion .comparacion-filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+}
+
+#tabla-comparacion .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#tabla-comparacion .filter-group label {
+    color: #174f43;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#tabla-comparacion .filter-group select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid #d7e2dc;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #29483f;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#tabla-comparacion .filter-group select:hover {
+    border-color: #8aa99b;
+}
+
+#tabla-comparacion .filter-group select:focus {
+    border-color: #1c6653;
+    box-shadow: 0 0 0 3px rgba(28, 102, 83, 0.12);
+}
+
+#tabla-comparacion #resultado-comparacion {
+    min-height: 55px;
+    padding: 18px;
+    border: 1px solid #e0e9e4;
+    border-radius: 10px;
+    background-color: #f7faf8;
+    color: #718078;
+    font-size: 14px;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 768px) {
+    #tabla-comparacion .comparacion-filtros {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+/* Botón para limpiar comparación */
+
+#tabla-comparacion .comparacion-acciones {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#tabla-comparacion .btn-limpiar-comparacion {
+    padding: 10px 18px;
+    border: 1px solid #1c6653;
+    border-radius: 8px;
+    background: transparent;
+    color: #1c6653;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#tabla-comparacion .btn-limpiar-comparacion:hover {
+    background: #1c6653;
+    color: #ffffff;
+}
+
+
+/* ====================================== 
+    7. RESULTADOS DE COMPARACIÓN 
+    ====================================== */
+
+#tabla-comparacion #resultado-comparacion {
+    background: transparent;
+    border: none;
+    padding: 0;
+    min-height: auto;
+}
+
+/* Contenedor de las dos entidades */
+
+#tabla-comparacion .comparacion-resultados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    align-items: start;
+}
+
+/* Columna individual */
+
+#tabla-comparacion .comparacion-columna {
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #dce7e1;
+    border-radius: 12px;
+}
+
+/* Encabezado de cada entidad */
+
+#tabla-comparacion .comparacion-columna-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    background: #f0f6f2;
+    border-bottom: 1px solid #dce7e1;
+}
+
+#tabla-comparacion .comparacion-columna-header h3 {
+    margin: 0;
+    color: #174f43;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#tabla-comparacion .comparacion-columna-header span {
+    width: fit-content;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #dcefe5;
+    color: #17634d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Lista de acciones */
+
+#tabla-comparacion .comparacion-lista-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+}
+
+/* Tarjeta individual de acción */
+
+#tabla-comparacion .comparacion-accion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e4ebe6;
+    border-radius: 9px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+#tabla-comparacion .comparacion-accion:hover {
+    border-color: #a9c5b7;
+    box-shadow: 0 4px 12px rgba(23, 79, 67, 0.07);
+    transform: translateY(-2px);
+}
+
+#tabla-comparacion .comparacion-accion h4 {
+    margin: 0;
+    color: #174f43;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+#tabla-comparacion .comparacion-accion p {
+    margin: 0;
+    color: #687b72;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#tabla-comparacion .comparacion-accion span {
+    width: fit-content;
+    padding: 4px 9px;
+    border-radius: 5px;
+    background: #f0f4f1;
+    color: #53675d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Entidades sin acciones */
+
+#tabla-comparacion .comparacion-sin-acciones {
+    margin: 0;
+    padding: 24px 16px;
+    color: #7b8982;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 768px) {
+    #tabla-comparacion .comparacion-resultados {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+
+/* =========================================
+   20. VENTANA DE DETALLE DE ACCIÓN
+========================================= */
+
+/* Fondo oscuro detrás de la ventana */
+
+.modal-accion-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(10, 35, 30, 0.65);
+
+    box-sizing: border-box;
+}
+
+/* Respetar el atributo hidden */
+
+.modal-accion-overlay[hidden] {
+    display: none !important;
+}
+
+/* Contenedor principal */
+
+.modal-accion {
+    position: relative;
+
+    width: 100%;
+    max-width: 900px;
+    max-height: 94vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #FFFFFF;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.20);
+}
+
+/* =========================================
+    ENCABEZADO
+========================================= */
+
+.modal-accion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 24px 28px 18px;
+
+    flex-shrink: 0;
+}
+
+.modal-accion-identificador {
+    display: block;
+    margin-bottom: 8px;
+    color: #d2a45d;;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.modal-accion-header h2 {
+    margin: 0 0 10px;
+
+    color: #164B40;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.modal-accion-estado {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    color: #94651F;
+    background: #F5ECD9;
+
+    border-radius: 4px;
+
+    font-size: 11px;
+}
+
+/* Botón de cerrar */
+
+.modal-accion-cerrar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #568F7D;
+    background: #FFFFFF;
+
+    border: 1px solid #DCE6E1;
+    border-radius: 5px;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.modal-accion-cerrar:hover {
+    background: #F0F5F2;
+}
+
+/* =========================================
+   CONTENIDO
+========================================= */
+
+.modal-accion-contenido {
+    padding: 0 28px 28px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Cuadrícula de información */
+
+.modal-accion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Cada campo */
+
+.modal-accion-campo {
+    min-width: 0;
+    min-height: 58px;
+
+    padding: 12px;
+
+    background: #F3F6F3;
+    border-radius: 5px;
+
+    box-sizing: border-box;
+}
+
+.modal-accion-campo span {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #82958D;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.modal-accion-campo p {
+    margin: 0;
+
+    color: #174F49;
+    font-size: 12px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   EVIDENCIA
+========================================= */
+
+.modal-accion-seccion {
+    margin-top: 20px;
+}
+
+.modal-accion-seccion h3,
+.modal-accion-observaciones h3 {
+    margin: 0 0 12px;
+
+    color: #164B40;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#modal-accion-evidencia {
+    color: #568F7D;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   OBSERVACIONES
+========================================= */
+
+.modal-accion-observaciones {
+    margin-top: 18px;
+    padding: 14px;
+
+    background: #F5F0E5;
+    border-left: 3px solid #C69A51;
+}
+
+.modal-accion-observaciones h3 {
+    font-size: 12px;
+}
+
+#modal-accion-observaciones {
+    color: #786A50;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .modal-accion-overlay {
+        padding: 10px;
+    }
+
+    .modal-accion {
+        max-height: 96vh;
+        border-radius: 8px;
+    }
+
+    .modal-accion-header {
+        padding: 18px 16px 14px;
+    }
+
+    .modal-accion-header h2 {
+        font-size: 18px;
+    }
+
+    .modal-accion-contenido {
+        padding: 0 16px 18px;
+    }
+
+    .modal-accion-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+}

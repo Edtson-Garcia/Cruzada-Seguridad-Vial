@@ -1,0 +1,510 @@
+/* =========================================
+    1. DISTRIBUCIÓN DE GRÁFICAS
+========================================= */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* =========================================
+    2. CONTENEDOR DE GRÁFICAS
+========================================= */
+
+.chart-placeholder {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    background: #f4f7f4;
+    color: #84958e;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+    3. PRESENCIA TERRITORIAL
+========================================= */
+
+#presencia-territorial {
+    background: #ffffff;
+    padding: 0;
+    border-radius: 0;
+}
+
+#presencia-territorial .territorial-ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    width: 100%;
+}
+
+#presencia-territorial .territorial-ranking-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+#presencia-territorial .territorial-ranking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#presencia-territorial .territorial-ranking-name {
+    color: #245b4c;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+#presencia-territorial .territorial-ranking-count {
+    color: #174b3d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#presencia-territorial .territorial-ranking-bar {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: #edf1ee;
+    border-radius: 20px;
+}
+
+#presencia-territorial .territorial-ranking-fill {
+    height: 100%;
+    background: #568b78;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+
+/* =========================================
+    4. COLORES ALTERNADOS DE LAS BARRAS
+========================================= */
+
+/* Primera, tercera y quinta posición */
+
+#presencia-territorial .territorial-ranking-item:nth-child(odd) .territorial-ranking-fill {
+    background: #568b78;
+}
+
+/* Segunda, cuarta y sexta posición */
+
+#presencia-territorial .territorial-ranking-item:nth-child(even) .territorial-ranking-fill {
+    background: #9eaf98;
+}
+
+
+/* =========================================
+    5. ESTILOS GENERALES DEL RANKING
+========================================= */
+
+.territorial-ranking-bar {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: #edf1ee;
+    border-radius: 20px;
+}
+
+.territorial-ranking-fill {
+    height: 100%;
+    background: #568b78;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+
+/* =========================================
+    6. INTERACCIÓN DEL RANKING TERRITORIAL
+========================================= */
+
+#presencia-territorial .territorial-ranking-item {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+#presencia-territorial .territorial-ranking-item:hover {
+    opacity: 0.75;
+}
+
+#presencia-territorial .territorial-ranking-item:focus-visible {
+    outline: 2px solid #568b78;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+
+/* =========================================
+    7. AJUSTE DE ALTURA Y ALINEACIÓN
+========================================= */
+
+#presencia-territorial {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin-top: 20px;
+    background: transparent;
+    border: none;
+}
+
+/* Evitar que el contenido quede centrado verticalmente */
+
+#presencia-territorial .territorial-ranking {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 19px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================
+    8. MENSAJE SIN REGISTROS TERRITORIALES
+========================================= */
+
+#presencia-territorial .territorial-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    margin: 0;
+    color: #718078;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: center;
+}
+
+
+/* =========================================
+    9. GRÁFICA: TIPOS DE ACCIÓN
+========================================= */
+
+#grafica-tipos-accion {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin-top: 20px;
+    background: transparent;
+    border: none;
+}
+
+#grafica-tipos-accion .territorial-ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+#grafica-tipos-accion .territorial-ranking-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+#grafica-tipos-accion .territorial-ranking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#grafica-tipos-accion .territorial-ranking-name {
+    color: #245b4c;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+#grafica-tipos-accion .territorial-ranking-count {
+    color: #174b3d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#grafica-tipos-accion .territorial-ranking-bar {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: #edf1ee;
+    border-radius: 20px;
+}
+
+#grafica-tipos-accion .territorial-ranking-fill {
+    height: 100%;
+    background: #568b78;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+
+/* Alternar colores de las barras */
+
+#grafica-tipos-accion .territorial-ranking-item:nth-child(even) .territorial-ranking-fill {
+    background: #9eaf98;
+}
+
+
+/* =========================================
+    10. MENSAJE SIN REGISTROS: TIPOS DE ACCIÓN
+========================================= */
+
+#grafica-tipos-accion .territorial-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 180px;
+    margin: 0;
+    color: #718078;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: center;
+}
+
+
+/* =========================================
+    11. CONTRIBUCIÓN A LOS EJES DE LA CRUZADA
+========================================= */
+
+#grafica-ejes-cruzada {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin-top: 20px;
+    background: transparent;
+    border: none;
+}
+
+#grafica-ejes-cruzada .territorial-ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+#grafica-ejes-cruzada .territorial-ranking-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+#grafica-ejes-cruzada .territorial-ranking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#grafica-ejes-cruzada .territorial-ranking-name {
+    color: #245b4c;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+#grafica-ejes-cruzada .territorial-ranking-count {
+    color: #174b3d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#grafica-ejes-cruzada .territorial-ranking-bar {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: #edf1ee;
+    border-radius: 20px;
+}
+
+#grafica-ejes-cruzada .territorial-ranking-fill {
+    height: 100%;
+    background: #568b78;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+
+/* Alternar colores de las barras */
+
+#grafica-ejes-cruzada .territorial-ranking-item:nth-child(even) .territorial-ranking-fill {
+    background: #9eaf98;
+}
+
+
+/* =========================================
+    12. MENSAJE SIN REGISTROS: EJES
+========================================= */
+
+#grafica-ejes-cruzada .territorial-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 180px;
+    margin: 0;
+    color: #718078;
+    font-size: 16px;
+    text-align: center;
+}
+
+
+
+
+/* =========================================
+    13. GRÁFICAS DE APOYOS Y LIMITACIONES
+========================================= */
+
+:is(
+    #grafica-apoyos,
+    #grafica-apoyos-solicitados,
+    #grafica-limitaciones
+) {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    display: block;
+    box-sizing: border-box;
+}
+
+:is(
+    #grafica-apoyos,
+    #grafica-apoyos-solicitados,
+    #grafica-limitaciones
+) .territorial-ranking {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:is(
+    #grafica-apoyos,
+    #grafica-apoyos-solicitados,
+    #grafica-limitaciones
+) .territorial-ranking-item {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+:is(
+    #grafica-apoyos,
+    #grafica-apoyos-solicitados,
+    #grafica-limitaciones
+) .territorial-ranking-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+:is(
+    #grafica-apoyos,
+    #grafica-apoyos-solicitados,
+    #grafica-limitaciones
+) .territorial-ranking-name {
+    flex: 1;
+    min-width: 0;
+    color: #245b4c;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: normal;
+    overflow-wrap: anywhere;
+}
+
+:is(
+    #grafica-apoyos,
+    #grafica-apoyos-solicitados,
+    #grafica-limitaciones
+) .territorial-ranking-count {
+    flex-shrink: 0;
+    color: #174b3d;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+:is(
+    #grafica-apoyos,
+    #grafica-apoyos-solicitados,
+    #grafica-limitaciones
+) .territorial-ranking-bar {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: #EAF0ED;
+    border-radius: 20px;
+}
+
+:is(
+    #grafica-apoyos,
+    #grafica-apoyos-solicitados,
+    #grafica-limitaciones
+) .territorial-ranking-fill {
+    height: 100%;
+    background: #568F7D;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+:is(
+    #grafica-apoyos,
+    #grafica-apoyos-solicitados,
+    #grafica-limitaciones
+) .territorial-ranking-item:nth-child(even)
+.territorial-ranking-fill {
+    background: #9EAF9A;
+}
+
+/* =========================================
+    RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    :is(
+        #grafica-apoyos,
+        #grafica-apoyos-solicitados,
+        #grafica-limitaciones
+    ) .territorial-ranking {
+        gap: 19px;
+    }
+
+    :is(
+        #grafica-apoyos,
+        #grafica-apoyos-solicitados,
+        #grafica-limitaciones
+    ) .territorial-ranking-name,
+
+    :is(
+        #grafica-apoyos,
+        #grafica-apoyos-solicitados,
+        #grafica-limitaciones
+    ) .territorial-ranking-count {
+        font-size: 14px;
+    }
+}
